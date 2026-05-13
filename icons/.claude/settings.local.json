@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.boredpanda.com)",
+      "WebFetch(domain:www.scrippsnews.com)",
+      "WebFetch(domain:www.crosswordnexus.com)",
+      "WebFetch(domain:san.com)",
+      "WebFetch(domain:www.bluemountain.com)"
+    ]
+  }
+}

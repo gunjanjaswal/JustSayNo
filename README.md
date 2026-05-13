@@ -4,6 +4,8 @@
 
 JustSayNo is a Chrome extension that automatically navigates and clicks "Reject All" or "Necessary Only" on cookie banners, instead of just hiding them. No more cookie banner fatigue. No more accidentally accepting tracking scripts.
 
+**Current version: 1.0.5** — see [Changelog](#-changelog).
+
 ---
 
 **🔗 Links:**
@@ -93,10 +95,18 @@ JustSayNo is a Chrome extension that automatically navigates and clicks "Reject 
 - Cookiebot
 - Didomi
 - Usercentrics
-- Quantcast
+- Quantcast (QC CMP)
+- Sourcepoint
 - Osano
 - Termly
 - iubenda
+- Evidon
+- Complianz (WP)
+- Cookie Notice for GDPR (WP)
+- Moove GDPR (WP)
+- CookieYes (CKY)
+- WP Cookie Consent (CLI)
+- Funding Choices (Google)
 - And 40+ more...
 
 ### How It Works
@@ -189,6 +199,29 @@ Rarely, JustSayNo might click the wrong button. If this happens, please report i
 - [ ] Whitelist for trusted sites
 - [ ] Dark mode
 - [ ] Multi-language support
+
+## 📜 Changelog
+
+### 1.0.5 — 2026-05-13
+- **crosswordnexus.com fix** — page uses Silktide Cookie Consent v1.0.10. Banner is `.cc_banner.cc_container--open` with a single dismiss link (`.cc_btn_accept_all` carrying `data-cc-event="click:dismiss"`). Silktide is a notification-only plugin (no real consent toggle), so clicking dismiss is the cleanest fix. Added `.cc_banner-wrapper`, `.cc_banner.cc_container--open`, `.cc_container--open` to containers and `[data-cc-event*='dismiss']`, `.cc_btn.cc_btn_accept_all` to reject selectors.
+
+### 1.0.4 — 2026-05-13
+- **boredpanda.com fix** — page renders two banners: (1) a WP-level `.cookie-message` with only an "Agree" link + a `.close-box` dismiss, and (2) a Didomi shadow-DOM banner inside `#didomi-host`. Two bugs prevented rejection: the `shadowDomHosts` list was missing `didomi-host` (so Didomi's `#didomi-notice-disagree-button` inside the shadow root was never reached), and the WP-level `.cookie-message` had no container/selector match. Added `#didomi-host` / `.didomi-host` to shadow-host list, and `.cookie-message` / `.cookie-policy` containers with `.close-box` reject mapping.
+
+### 1.0.3 — 2026-05-13
+- **Cross-origin iframe support** — Sourcepoint / OneTrust render the actual reject button inside a cross-origin iframe (e.g. `sp_message_iframe_*`). The content script runs inside that iframe but the iframe body had no matching banner container, so detection bailed out early. Now: when running inside an iframe whose URL/ancestor origin matches a known CMP host pattern (sourcepoint, privacy-mgmt, onetrust, cookiebot, didomi, quantcast, trustarc, usercentrics, funding-choices, iubenda, osano, termly, consensu), the container check is skipped and reject-button selectors run directly. Fixes **scrippsnews.com** (and other Sourcepoint sites).
+
+### 1.0.2 — 2026-05-13
+Added banner support reported by users:
+- **boredpanda.com** — Didomi "Continue without agreeing" link + extra Didomi selectors.
+- **scrippsnews.com** — Sourcepoint reject-all button (extra `sp_choice_type_REJECT_ALL` matchers, `[id^='sp_message_container_']` container).
+- **crosswordnexus.com** — WordPress Cookie Notice / Complianz selectors (`#cn-refuse-cookie`, `.cmplz-deny`, container IDs).
+- **san.com** — extended Quantcast/Sourcepoint container + reject matchers and generic `data-purpose='reject-all'`.
+- **bluemountain.com** — Evidon decline selectors (`#_evidon-decline-button`, `.evidon-banner-decline-button`, `#_evidon_banner` container).
+
+Also extended text-fallback list: "continue without accepting", "do not accept", "refuse", "do not consent", "object to all", "opt out", "disagree".
+
+`filters.json` bumped to **1.1.0**. `manifest.json` bumped to **1.0.2**.
 
 ## 📄 License
 

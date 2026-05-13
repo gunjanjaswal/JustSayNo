@@ -136,19 +136,29 @@
       if (!filters) return;
     }
 
+    const inIframe = window !== window.top;
+    // Only trust container-less iframe detection if the iframe origin looks
+    // like a known consent-management platform. Avoids clicking "decline"
+    // buttons inside unrelated ad iframes.
+    const cmpIframeRe = /privacy-mgmt|sourcepoint|consensu|cmp\.|consent\.|onetrust|cookiebot|didomi|quantcast|trustarc|usercentrics|fundingchoices|funding-choices|iubenda|osano|termly/i;
+    const iframeIsCmp = inIframe && (cmpIframeRe.test(location.href) || cmpIframeRe.test(location.ancestorOrigins?.[0] || ''));
+
     // Check if banner container exists
     const bannerContainer = findElement(filters.selectors.bannerContainers);
     if (!bannerContainer) {
       // Also check shadow DOMs
       const shadowBanner = searchShadowDoms(filters.selectors.bannerContainers);
-      if (!shadowBanner) return;
+      // If in a CMP iframe, skip container requirement — Sourcepoint, OneTrust
+      // etc. render buttons inside a cross-origin iframe whose body doesn't
+      // match top-frame container selectors.
+      if (!shadowBanner && !iframeIsCmp) return;
     }
 
     // Avoid processing the same banner multiple times
-    const bannerId = bannerContainer?.id || bannerContainer?.className || 'unknown';
+    const bannerId = bannerContainer?.id || bannerContainer?.className || (iframeIsCmp ? `iframe:${location.href}` : 'unknown');
     if (processedBanners.has(bannerId)) return;
 
-    console.log('[JustSayNo] Cookie banner detected!', bannerContainer);
+    console.log('[JustSayNo] Cookie banner detected!', bannerContainer || `(cmp-iframe: ${location.href})`);
 
     // Try to find and click reject button directly
     let rejectButton = findElement(filters.selectors.rejectButtons);
@@ -159,9 +169,12 @@
     // Fallback: search by text content
     if (!rejectButton) {
       rejectButton = findButtonByText([
-        'reject all', 'reject', 'decline all', 'decline', 
+        'reject all', 'reject', 'decline all', 'decline',
         'deny all', 'deny', 'no thanks', 'necessary only',
-        'essential only', 'i decline'
+        'essential only', 'i decline', 'continue without accepting',
+        'do not accept', 'refuse all', 'refuse', 'do not consent',
+        'object to all', 'opt out', 'opt-out', 'disagree and close',
+        'disagree'
       ], bannerContainer || document);
     }
 
