@@ -204,6 +204,7 @@ Rarely, JustSayNo might click the wrong button. If this happens, please report i
 
 ### 1.0.5 — 2026-05-13
 - **crosswordnexus.com fix** — page uses Silktide Cookie Consent v1.0.10. Banner is `.cc_banner.cc_container--open` with a single dismiss link (`.cc_btn_accept_all` carrying `data-cc-event="click:dismiss"`). Silktide is a notification-only plugin (no real consent toggle), so clicking dismiss is the cleanest fix. Added `.cc_banner-wrapper`, `.cc_banner.cc_container--open`, `.cc_container--open` to containers and `[data-cc-event*='dismiss']`, `.cc_btn.cc_btn_accept_all` to reject selectors.
+- **All previously reported sites verified working** — boredpanda.com, scrippsnews.com, crosswordnexus.com, san.com, bluemountain.com all confirmed rejecting cookie banners end-to-end.
 
 ### 1.0.4 — 2026-05-13
 - **boredpanda.com fix** — page renders two banners: (1) a WP-level `.cookie-message` with only an "Agree" link + a `.close-box` dismiss, and (2) a Didomi shadow-DOM banner inside `#didomi-host`. Two bugs prevented rejection: the `shadowDomHosts` list was missing `didomi-host` (so Didomi's `#didomi-notice-disagree-button` inside the shadow root was never reached), and the WP-level `.cookie-message` had no container/selector match. Added `#didomi-host` / `.didomi-host` to shadow-host list, and `.cookie-message` / `.cookie-policy` containers with `.close-box` reject mapping.
