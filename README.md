@@ -1,18 +1,27 @@
-# 🛡️ JustSayNo - The Actual "Reject All" Button
+<div align="center">
+
+# 🛡️ JustSayNo — The Actual "Reject All" Button
 
 **Take back your privacy, one click at a time.**
 
-JustSayNo is a Chrome extension that automatically navigates and clicks "Reject All" or "Necessary Only" on cookie banners, instead of just hiding them. No more cookie banner fatigue. No more accidentally accepting tracking scripts.
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)](https://chrome.google.com/webstore)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-34A853?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
+[![Version](https://img.shields.io/badge/version-1.0.5-blue)](https://github.com/gunjanjaswal/JustSayNo/releases)
+[![Banners Supported](https://img.shields.io/badge/banners-1%2C000%2B-brightgreen)](#supported-cookie-banner-platforms)
+[![License](https://img.shields.io/badge/License-MIT-success)](LICENSE)
+[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-FF5E5B)](PRIVACY_POLICY.md)
+[![Author](https://img.shields.io/badge/by-Gunjan%20Jaswal-9333ea)](https://www.gunjanjaswal.me)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gunjanjaswal)
 
-**Current version: 1.0.5** — see [Changelog](#-changelog).
+</div>
 
 ---
 
-**🔗 Links:**
-- **GitHub Repository**: [https://github.com/gunjanjaswal/JustSayNo/](https://github.com/gunjanjaswal/JustSayNo/)
-- **Report Issues**: [https://github.com/gunjanjaswal/JustSayNo/issues](https://github.com/gunjanjaswal/JustSayNo/issues)
-- **Email**: [hello@gunjanjaswal.me](mailto:hello@gunjanjaswal.me)
-- **☕ Support Development**: [Buy Me a Coffee](https://www.buymeacoffee.com/gunjanjaswal)
+JustSayNo is a Chrome extension that automatically navigates and clicks **"Reject All"** or **"Necessary Only"** on cookie banners, instead of just hiding them. No more cookie banner fatigue. No more accidentally accepting tracking scripts.
+
+**Current version: 1.0.5** — see [Changelog](#-changelog).
+
+> **🔗 Links:** [Repository](https://github.com/gunjanjaswal/JustSayNo/) · [Report an Issue](https://github.com/gunjanjaswal/JustSayNo/issues) · [Email](mailto:hello@gunjanjaswal.me) · [☕ Support on Ko-fi](https://ko-fi.com/gunjanjaswal)
 
 ---
 
@@ -244,7 +253,7 @@ MIT License - See LICENSE file for details
 
 If you find JustSayNo helpful, consider supporting its development:
 
-<a href="https://www.buymeacoffee.com/gunjanjaswal" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/gunjanjaswal)
 
 Your support helps keep the extension free and open source for everyone! 🙏
 
