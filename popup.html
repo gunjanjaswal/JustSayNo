@@ -45,6 +45,14 @@
     <!-- Settings Section -->
     <div class="settings-section">
       <h2>Settings</h2>
+
+      <div class="setting-item">
+        <label class="checkbox-label">
+          <input type="checkbox" id="pauseSite" disabled>
+          <span>Pause on this site</span>
+        </label>
+        <div class="setting-description" id="pauseSiteHint">Not available on this page</div>
+      </div>
       
       <div class="setting-item">
         <label for="preference">Default Action:</label>
@@ -76,7 +84,7 @@
 
     <!-- Footer -->
     <div class="footer">
-      <div class="version">v1.0.1</div>
+      <div class="version" id="version"></div>
       <div class="links">
         <a href="#" id="repoLink">🔗 Repository</a>
         <span class="separator">•</span>

@@ -6,6 +6,23 @@
   let userPreference = 'reject'; // 'reject' or 'necessary'
   let processedBanners = new Set();
   let clickCount = 0;
+  let pausedSites = [];
+
+  const NECESSARY_TEXTS = [
+    'necessary only', 'only necessary', 'necessary cookies only',
+    'accept necessary', 'allow necessary', 'essential only', 'only essential',
+    'essential cookies only', 'accept essential', 'allow essential'
+  ];
+
+  // Hostname of the page in the address bar, even when running in an iframe
+  function topHostname() {
+    const ancestors = location.ancestorOrigins;
+    try {
+      return new URL(ancestors?.length ? ancestors[ancestors.length - 1] : location.href).hostname;
+    } catch {
+      return '';
+    }
+  }
 
   // Load filters and user preferences
   async function initialize() {
@@ -19,6 +36,9 @@
       
       const result = await chrome.storage.sync.get(['userPreference', 'aggressiveMode']);
       userPreference = result.userPreference || 'reject';
+
+      const local = await chrome.storage.local.get(['pausedSites']);
+      pausedSites = local.pausedSites || [];
       
       console.log('[JustSayNo] Initialized with preference:', userPreference);
     } catch (error) {
@@ -136,6 +156,8 @@
       if (!filters) return;
     }
 
+    if (pausedSites.includes(topHostname())) return;
+
     const inIframe = window !== window.top;
     // Only trust container-less iframe detection if the iframe origin looks
     // like a known consent-management platform. Avoids clicking "decline"
@@ -160,8 +182,15 @@
 
     console.log('[JustSayNo] Cookie banner detected!', bannerContainer || `(cmp-iframe: ${location.href})`);
 
+    // "Necessary Only" users get that button when the banner offers one
+    let rejectButton = userPreference === 'necessary'
+      ? findButtonByText(NECESSARY_TEXTS, bannerContainer || document)
+      : null;
+
     // Try to find and click reject button directly
-    let rejectButton = findElement(filters.selectors.rejectButtons);
+    if (!rejectButton) {
+      rejectButton = findElement(filters.selectors.rejectButtons);
+    }
     if (!rejectButton) {
       rejectButton = searchShadowDoms(filters.selectors.rejectButtons);
     }
@@ -248,6 +277,12 @@
     });
   }
 
+
+  // Apply popup changes to pages that are already open
+  chrome.storage.onChanged.addListener((changes) => {
+    if (changes.pausedSites) pausedSites = changes.pausedSites.newValue || [];
+    if (changes.userPreference) userPreference = changes.userPreference.newValue || 'reject';
+  });
 
   // Initialize and start observing
   initialize().then(() => {

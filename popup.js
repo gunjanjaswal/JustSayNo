@@ -2,7 +2,9 @@
 document.addEventListener('DOMContentLoaded', async () => {
   await loadStats();
   await loadSettings();
+  await loadPauseState();
   setupEventListeners();
+  document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`;
 });
 
 // Load and display statistics
@@ -39,6 +41,35 @@ async function loadSettings() {
   } catch (error) {
     console.error('Failed to load settings:', error);
   }
+}
+
+// Per-site pause: the toggle edits a list of hostnames kept on this device
+async function loadPauseState() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!/^https?:/.test(tab?.url || '')) return;
+
+  const host = new URL(tab.url).hostname;
+  const toggle = document.getElementById('pauseSite');
+  const hint = document.getElementById('pauseSiteHint');
+  const { pausedSites = [] } = await chrome.storage.local.get('pausedSites');
+
+  const render = () => {
+    hint.textContent = toggle.checked
+      ? `Banners on ${host} are left alone`
+      : `Leave banners on ${host} alone`;
+  };
+
+  toggle.checked = pausedSites.includes(host);
+  toggle.disabled = false;
+  render();
+
+  toggle.addEventListener('change', async () => {
+    const { pausedSites: current = [] } = await chrome.storage.local.get('pausedSites');
+    const others = current.filter(site => site !== host);
+    await chrome.storage.local.set({ pausedSites: toggle.checked ? [...others, host] : others });
+    render();
+    showToast(toggle.checked ? `Paused on ${host}` : `Back on for ${host}`);
+  });
 }
 
 // Setup event listeners
@@ -84,7 +115,7 @@ async function shareStats() {
     // Calculate estimated trackers blocked (rough estimate: 10-50 per banner)
     const estimatedTrackers = totalClicks * 25;
     
-    const shareText = `🛡️ JustSayNo protected me from ${estimatedTrackers.toLocaleString()} trackers and clicked "Reject All" ${totalClicks.toLocaleString()} times! Take back your privacy: [extension-link]`;
+    const shareText = `🛡️ JustSayNo protected me from ${estimatedTrackers.toLocaleString()} trackers and clicked "Reject All" ${totalClicks.toLocaleString()} times! Take back your privacy: https://chromewebstore.google.com/detail/miemfdjknfhkojieajcjladpdcbieach`;
     
     // Copy to clipboard
     await navigator.clipboard.writeText(shareText);

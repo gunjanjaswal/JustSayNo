@@ -6,7 +6,7 @@
 
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)](https://chrome.google.com/webstore)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-34A853?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
-[![Version](https://img.shields.io/badge/version-1.0.5-blue)](https://github.com/gunjanjaswal/JustSayNo/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/gunjanjaswal/JustSayNo/releases)
 [![Banners Supported](https://img.shields.io/badge/banners-1%2C000%2B-brightgreen)](#supported-cookie-banner-platforms)
 [![License](https://img.shields.io/badge/License-MIT-success)](LICENSE)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-FF5E5B)](PRIVACY_POLICY.md)
@@ -19,7 +19,7 @@
 
 JustSayNo is a Chrome extension that automatically navigates and clicks **"Reject All"** or **"Necessary Only"** on cookie banners, instead of just hiding them. No more cookie banner fatigue. No more accidentally accepting tracking scripts.
 
-**Current version: 1.0.5** — see [Changelog](#-changelog).
+**Current version: 1.1.0** — see [Changelog](#-changelog).
 
 > **🔗 Links:** [Repository](https://github.com/gunjanjaswal/JustSayNo/) · [Report an Issue](https://github.com/gunjanjaswal/JustSayNo/issues) · [Email](mailto:hello@gunjanjaswal.me) · [☕ Support on Ko-fi](https://ko-fi.com/gunjanjaswal)
 
@@ -84,6 +84,11 @@ JustSayNo is a Chrome extension that automatically navigates and clicks **"Rejec
 2. Click the extension icon
 3. Click "🚩 Report This Banner"
 4. The banner info is saved and can be used to update the filter list
+
+#### Pause on One Site
+1. Open the site and click the extension icon
+2. Turn on "Pause on this site"
+3. JustSayNo leaves banners there alone until you turn it back off
 
 #### Enable Aggressive Mode
 1. Click the extension icon
@@ -210,6 +215,11 @@ Rarely, JustSayNo might click the wrong button. If this happens, please report i
 - [ ] Multi-language support
 
 ## 📜 Changelog
+
+### 1.1.0 — 2026-12-22
+- **Pause on this site.** New switch in the popup for sites where you want to handle the banner yourself. It takes effect right away, no reload needed.
+- **"Necessary Only" now does what it says.** The setting was saved but never used. If you pick it, JustSayNo clicks the necessary/essential-only button when the banner has one, and falls back to rejecting everything when it doesn't.
+- The share text now includes the Chrome Web Store link, and the popup shows the real version number.
 
 ### 1.0.5 — 2026-05-13
 - **crosswordnexus.com fix** — page uses Silktide Cookie Consent v1.0.10. Banner is `.cc_banner.cc_container--open` with a single dismiss link (`.cc_btn_accept_all` carrying `data-cc-event="click:dismiss"`). Silktide is a notification-only plugin (no real consent toggle), so clicking dismiss is the cleanest fix. Added `.cc_banner-wrapper`, `.cc_banner.cc_container--open`, `.cc_container--open` to containers and `[data-cc-event*='dismiss']`, `.cc_btn.cc_btn_accept_all` to reject selectors.

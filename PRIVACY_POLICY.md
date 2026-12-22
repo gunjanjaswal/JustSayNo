@@ -1,6 +1,6 @@
 # Privacy Policy for JustSayNo
 
-**Last Updated:** October 25, 2024
+**Last Updated:** December 22, 2026
 
 ## Overview
 
@@ -19,6 +19,7 @@ The Extension stores the following information **locally on your device only**:
 ### 1. User Preferences
 - Your choice of default action ("Reject All" or "Necessary Only")
 - Aggressive Mode setting (when available)
+- Sites where you turned on "Pause on this site"
 
 ### 2. Statistics
 - Total number of cookie banners rejected
