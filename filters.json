@@ -54,8 +54,8 @@
       "[class*='essential-only' i]",
       "button[class*='decline' i]",
       "a[class*='decline' i]",
+      "#truste-consent-required",
       ".truste-button2",
-      "#truste-consent-button",
       ".trustarc-decline-button",
       "[data-consent='reject']",
       ".evidon-banner-declinebutton",
@@ -89,7 +89,6 @@
       ".cookie-message a.close-box",
       ".cookie-policy a.close-box",
       ".cc_banner [data-cc-event*='dismiss']",
-      ".cc_banner .cc_btn.cc_btn_accept_all",
       ".cc-banner .cc-dismiss"
     ],
     "manageButtons": [
