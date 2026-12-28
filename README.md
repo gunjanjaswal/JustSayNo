@@ -6,7 +6,7 @@
 
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)](https://chrome.google.com/webstore)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-34A853?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
-[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/gunjanjaswal/JustSayNo/releases)
+[![Version](https://img.shields.io/badge/version-1.1.1-blue)](https://github.com/gunjanjaswal/JustSayNo/releases)
 [![Banners Supported](https://img.shields.io/badge/banners-1%2C000%2B-brightgreen)](#supported-cookie-banner-platforms)
 [![License](https://img.shields.io/badge/License-MIT-success)](LICENSE)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-FF5E5B)](PRIVACY_POLICY.md)
@@ -19,7 +19,7 @@
 
 JustSayNo is a Chrome extension that automatically navigates and clicks **"Reject All"** or **"Necessary Only"** on cookie banners, instead of just hiding them. No more cookie banner fatigue. No more accidentally accepting tracking scripts.
 
-**Current version: 1.1.0** — see [Changelog](#-changelog).
+**Current version: 1.1.1** — see [Changelog](#-changelog).
 
 > **🔗 Links:** [Repository](https://github.com/gunjanjaswal/JustSayNo/) · [Report an Issue](https://github.com/gunjanjaswal/JustSayNo/issues) · [Email](mailto:hello@gunjanjaswal.me) · [☕ Support on Ko-fi](https://ko-fi.com/gunjanjaswal)
 
@@ -215,6 +215,11 @@ Rarely, JustSayNo might click the wrong button. If this happens, please report i
 - [ ] Multi-language support
 
 ## 📜 Changelog
+
+### 1.1.1 — 2026-12-28
+
+- Fixed: on TrustArc banners the extension clicked the accept button. It now clicks Required only, and leaves the banner alone if there isn't one.
+- Fixed: it no longer clicks Accept all on older cookie notices that have no reject option.
 
 ### 1.1.0 — 2026-12-22
 - **Pause on this site.** New switch in the popup for sites where you want to handle the banner yourself. It takes effect right away, no reload needed.
